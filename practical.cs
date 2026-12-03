@@ -127,4 +127,73 @@ namespace oop_session01
         }
     }
     #endregion
+
+    #region question5Practical
+    public class DeliveryCenter
+    {
+        private Shipment?[] _shipments = new Shipment?[10];
+
+        // Integer Indexer
+
+        public Shipment? this[int index]
+        {
+            get
+            {
+                if (index >= 0 && index < _shipments.Length)
+                    return _shipments[index];
+
+                return null;
+            }
+
+            set
+            {
+                if (index >= 0 && index < _shipments.Length)
+                    _shipments[index] = value;
+            }
+        }
+
+        // String Indexer
+
+        public Shipment? this[string trackingCode]
+        {
+            get
+            {
+                if (string.IsNullOrWhiteSpace(trackingCode))
+                    return null;
+
+                foreach (Shipment? shipment in _shipments)
+                {
+                    if (shipment != null &&
+                        shipment.TrackingCode.Equals(
+                            trackingCode,
+                            StringComparison.OrdinalIgnoreCase))
+                    {
+                        return shipment;
+                    }
+                }
+
+                return null;
+            }
+        }
+
+        // Add Shipment Method
+
+        public bool AddShipment(Shipment? shipment)
+        {
+            if (shipment == null)
+                return false;
+
+            for (int i = 0; i < _shipments.Length; i++)
+            {
+                if (_shipments[i] == null)
+                {
+                    _shipments[i] = shipment;
+                    return true;
+                }
+            }
+
+            return false;
+        }
+    }
+    #endregion
 }
